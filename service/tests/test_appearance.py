@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from pixora_service import appearance
-from pixora_service.faces import _ARCFACE_DST
+from pixipi_service import appearance
+from pixipi_service.faces import _ARCFACE_DST
 
 SKIN = (190, 140, 110)
 DARKER = (150, 100, 75)

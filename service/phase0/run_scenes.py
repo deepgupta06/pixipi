@@ -19,6 +19,8 @@ import onnxruntime as ort
 from PIL import Image
 from tokenizers import Tokenizer
 
+from pixipi_service.config import library_file
+
 LABELS = {
     "nature": ["mountain", "beach", "forest", "lake", "desert", "snow"],
     "places": ["mall", "restaurant", "home", "office", "street", "temple", "stadium"],
@@ -72,7 +74,7 @@ def main() -> None:
     session = ort.InferenceSession(str(model_dir / "onnx" / "model.onnx"), providers=providers)
     outputs = [o.name for o in session.get_outputs()]
 
-    db = sqlite3.connect(args.data_dir / "pixora.db")
+    db = sqlite3.connect(library_file(args.data_dir))
     photos = db.execute("SELECT id, content_hash FROM photos WHERE ready = 1 ORDER BY id").fetchall()
 
     logits, image_embeds, text_embeds = [], [], None

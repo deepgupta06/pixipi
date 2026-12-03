@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Pixora",
+  "productName": "Pixipi",
   "version": "0.1.0",
-  "identifier": "app.pixora.desktop",
+  "identifier": "app.pixipi.desktop",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "create": false,
-        "title": "Pixora",
+        "title": "Pixipi",
         "width": 1280,
         "height": 820,
         "minWidth": 640,

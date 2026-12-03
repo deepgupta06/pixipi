@@ -1,4 +1,4 @@
-# pixora
+# pixipi
 
 A lightweight, private, open-source desktop photo gallery. All AI runs locally and
 original photos are never modified. See [docs/PLAN.md](docs/PLAN.md) for the product
@@ -24,8 +24,8 @@ over something to remove or replace it, extend the picture), and the Create view
 makes new pictures from a description. A description can name someone from
 People, and the picture then resembles them; a name that fits several people is
 asked about, never guessed. Every result is a new file in
-`Pictures\Pixora Creations` (override with `--creations-dir` or
-`PIXORA_CREATIONS_DIR`), added to the library and marked Edited or Generated,
+`Pictures\Pixipi Creations` (override with `--creations-dir` or
+`PIXIPI_CREATIONS_DIR`), added to the library and marked Edited or Generated,
 with the settings that made it. Originals are never changed, and nothing but
 the model downloads touches the network.
 
@@ -39,13 +39,13 @@ cd service
 The models (about 21 GB in all) go in `<models folder>/studio`. The app offers
 to download what a feature needs the first time it is used, showing each
 model's size and licence; `python scripts/download_studio_models.py` fetches
-everything at once. They are listed in `service/pixora_service/model_store.py`.
+everything at once. They are listed in `service/pixipi_service/model_store.py`.
 Likeness of a person uses InstantID with the InsightFace `antelopev2` embedding
 model, which, like `buffalo_l`, is licensed for non-commercial research use only.
 
 Face models are not in the repository. Until the in-app download exists (release
 phase), put them in the models folder: `<data dir>/models`, or the folder given by
-`--models-dir` / `PIXORA_MODELS_DIR`. The default engine needs
+`--models-dir` / `PIXIPI_MODELS_DIR`. The default engine needs
 `buffalo_l/det_10g.onnx` and `buffalo_l/w600k_r50.onnx` from the InsightFace
 releases; those pretrained models are licensed for non-commercial use only.
 Without them the app works normally and reports that face models are not installed.
@@ -89,11 +89,18 @@ Service (Python 3.12):
 cd service
 py -3.12 -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"
-.venv/Scripts/python -m pixora_service
+.venv/Scripts/python -m pixipi_service
 ```
 
 It listens on `127.0.0.1:8732` only and keeps its database and thumbnails in
-`%LOCALAPPDATA%\Pixora` (override with `--data-dir` or `PIXORA_DATA_DIR`).
+`%LOCALAPPDATA%\Pixipi` (override with `--data-dir` or `PIXIPI_DATA_DIR`).
+
+The app was called Pixora before. A library made then is used where it is, under its
+old file name (`pixora.db`), and nothing in it is moved. Pictures the app made stay in
+`Pictures\Pixora Creations`; new ones go to `Pictures\Pixipi Creations`. The old
+`PIXORA_DATA_DIR`, `PIXORA_MODELS_DIR` and `PIXORA_CREATIONS_DIR` are still read. An
+environment made before the rename needs the `pip install` line above once more before
+the files in `service/scripts` run; the desktop app works without it.
 
 App:
 

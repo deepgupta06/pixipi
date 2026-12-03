@@ -1,4 +1,4 @@
-"""Locked pictures: incognito pictures encrypted together so that only Pixora, given the key, can read them."""
+"""Locked pictures: incognito pictures encrypted together so that only Pixipi, given the key, can read them."""
 
 import base64
 import io
@@ -12,8 +12,8 @@ import tempfile
 import pytest
 from PIL import Image, UnidentifiedImageError
 
-from pixora_service import locked
-from pixora_service.studio import Studio
+from pixipi_service import locked
+from pixipi_service.studio import Studio
 from test_studio import client, library_state, run  # noqa: F401  (client is a fixture)
 
 pytest.importorskip("cryptography")

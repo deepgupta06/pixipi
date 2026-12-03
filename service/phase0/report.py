@@ -56,8 +56,8 @@ def main() -> None:
     scenes = json.loads((out / "scenes.json").read_text(encoding="utf-8"))
     result = analysis["result"]
 
-    parts = [f"<!doctype html><meta charset='utf-8'><title>Pixora Phase 0 review</title><style>{CSS}</style>"]
-    parts.append("<h1>Pixora Phase 0 review</h1>")
+    parts = [f"<!doctype html><meta charset='utf-8'><title>Pixipi Phase 0 review</title><style>{CSS}</style>"]
+    parts.append("<h1>Pixipi Phase 0 review</h1>")
     parts.append(
         "<p>Each row below should be one person. Look for rows that mix two people, and for one person "
         "spread over several rows. The two columns are the two face engines on the same photos.</p>"

@@ -23,7 +23,7 @@ from .config import Config
 from .db import Database
 from .people import People
 
-log = logging.getLogger("pixora.scanner")
+log = logging.getLogger("pixipi.scanner")
 
 STAGE_THUMBNAIL = "thumbnail"
 STAGE_FACES = "faces"
@@ -94,7 +94,7 @@ class ScanManager:
                 self._rerun_walk = self._rerun_walk or walk
                 return
             self._stop.clear()
-            thread = threading.Thread(target=self._run, args=(walk,), name="pixora-scan", daemon=True)
+            thread = threading.Thread(target=self._run, args=(walk,), name="pixipi-scan", daemon=True)
             # Started before it is published: other threads may join it at once.
             thread.start()
             self._thread = thread
@@ -400,7 +400,7 @@ class ScanManager:
                 self.db.close_thread()
 
         threads = [
-            threading.Thread(target=worker, name=f"pixora-work-{i}", daemon=True)
+            threading.Thread(target=worker, name=f"pixipi-work-{i}", daemon=True)
             for i in range(self.config.workers)
         ]
         for t in threads:

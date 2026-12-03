@@ -22,7 +22,7 @@ from . import faces as face_engines
 from . import identity, media, model_store
 from .studio import DEFAULT_STEPS, Progress, StudioError, Style
 
-log = logging.getLogger("pixora.studio")
+log = logging.getLogger("pixipi.studio")
 
 GUIDANCE = 4.5
 # The image model is told the picture comes from a larger original, and that poor

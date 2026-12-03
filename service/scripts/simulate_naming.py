@@ -13,9 +13,9 @@ import sys
 import time
 from pathlib import Path
 
-from pixora_service.config import Config
-from pixora_service.db import Database
-from pixora_service.scanner import ScanManager
+from pixipi_service.config import Config
+from pixipi_service.db import Database
+from pixipi_service.scanner import ScanManager
 
 
 def main() -> None:

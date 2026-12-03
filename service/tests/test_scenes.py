@@ -8,9 +8,9 @@ import pytest
 from fastapi.testclient import TestClient
 from test_scan import make_image
 
-from pixora_service.api import create_app
-from pixora_service.config import Config
-from pixora_service.scenes import all_labels
+from pixipi_service.api import create_app
+from pixipi_service.config import Config
+from pixipi_service.scenes import all_labels
 
 BLUE, YELLOW, GREEN = (20, 40, 230), (240, 220, 20), (20, 200, 40)
 CONCEPTS = ["blue", "yellow", "green", "other"]

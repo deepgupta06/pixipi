@@ -68,9 +68,9 @@ figures above use.
   its wider separation margin. YuNet + SFace found the same people on this set
   and stays available behind the `FaceEngine` interface.
 - **Licence consequence.** The pretrained `buffalo_l` models are licensed for
-  non-commercial research use only. Pixora must not bundle them: they are
+  non-commercial research use only. Pixipi must not bundle them: they are
   downloaded on first run with the licence shown, as the plan's model policy
-  already requires. Anyone using Pixora commercially needs the YuNet + SFace
+  already requires. Anyone using Pixipi commercially needs the YuNet + SFace
   engine or their own licence from InsightFace. Confirm the current terms
   before release.
 - **Grouping: average-linkage clustering**, not HDBSCAN.

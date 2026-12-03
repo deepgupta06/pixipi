@@ -24,7 +24,7 @@ export interface Layout {
 
 const GAP = 1.2
 
-// Mirrors cluster_radius in service/pixora_service/galaxy.py.
+// Mirrors cluster_radius in service/pixipi_service/galaxy.py.
 function ballRadius(count: number, pointSize: number): number {
   return 0.2 + pointSize * Math.cbrt(count)
 }

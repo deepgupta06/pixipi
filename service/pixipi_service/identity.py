@@ -192,7 +192,7 @@ def references_for(db: Database, person_id: int, k: int = MAX_REFERENCES) -> lis
         "SELECT f.id, f.photo_id, f.x1, f.y1, f.x2, f.y2, f.embedding, f.quality, f.size, f.turn, f.score, "
         "f.assignment_source, pf.path, pf.missing FROM faces f JOIN photos p ON p.id = f.photo_id "
         "LEFT JOIN photo_files pf ON pf.id = p.primary_file_id "
-        # Pictures Pixora made of this person are never evidence of what they look like.
+        # Pictures Pixipi made of this person are never evidence of what they look like.
         "WHERE f.person_id = ? AND f.dismissed = 0 AND p.origin IS NULL",
         (person_id,),
     ).fetchall()

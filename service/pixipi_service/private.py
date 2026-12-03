@@ -1,4 +1,4 @@
-"""Private folder browsing: look through a folder without Pixora keeping anything.
+"""Private folder browsing: look through a folder without Pixipi keeping anything.
 
 A private session never touches the database, the thumbnail cache, the face or
 scene stages, or the log. Small thumbnails are held in memory only; the large

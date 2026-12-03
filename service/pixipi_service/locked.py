@@ -1,4 +1,4 @@
-"""Locked pictures: pictures encrypted so that only Pixora, given the key, can read them.
+"""Locked pictures: pictures encrypted so that only Pixipi, given the key, can read them.
 
 A locked file holds one or more pictures under one key. It is named at random and ends in
 `.pxlock`:
@@ -58,7 +58,7 @@ _TAG = 16
 _KEY_LETTERS = 52  # 256 bits in base32
 
 WRONG = "Wrong key or damaged file"
-NOT_A_KEY = "That is not a Pixora key. It is 52 letters and digits, in 13 groups of four."
+NOT_A_KEY = "That is not a Pixipi key. It is 52 letters and digits, in 13 groups of four."
 
 
 class LockedError(Exception):

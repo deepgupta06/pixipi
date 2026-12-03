@@ -1,7 +1,7 @@
 [project]
-name = "pixora-service"
+name = "pixipi-service"
 version = "0.1.0"
-description = "Pixora local service: scanning, thumbnails, and the typed API the UI talks to."
+description = "Pixipi local service: scanning, thumbnails, and the typed API the UI talks to."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
@@ -47,7 +47,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["pixora_service", "pixora_service.vendor"]
+packages = ["pixipi_service", "pixipi_service.vendor"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

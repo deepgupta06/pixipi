@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-const servicePort = process.env.PIXORA_PORT ?? '8732'
+const servicePort = process.env.PIXIPI_PORT ?? '8732'
 
 export default defineConfig({
   plugins: [react()],

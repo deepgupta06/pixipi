@@ -9,8 +9,8 @@ started from the app.
 import argparse
 from pathlib import Path
 
-from pixora_service.config import Config
-from pixora_service.model_store import MODELS, download, is_installed
+from pixipi_service.config import Config
+from pixipi_service.model_store import MODELS, download, is_installed
 
 
 def main() -> None:

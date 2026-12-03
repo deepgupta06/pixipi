@@ -33,7 +33,7 @@ from .config import Config
 from .db import Database
 from .scanner import ScanManager
 
-log = logging.getLogger("pixora.studio")
+log = logging.getLogger("pixipi.studio")
 
 EDITED, GENERATED = "edited", "generated"
 MAX_COUNT = 4
@@ -338,7 +338,7 @@ class Studio:
                 if self._jobs[old].state not in ("queued", "running"):
                     del self._jobs[old]
             if not (self._thread and self._thread.is_alive()):
-                self._thread = threading.Thread(target=self._work, name="pixora-studio", daemon=True)
+                self._thread = threading.Thread(target=self._work, name="pixipi-studio", daemon=True)
                 self._thread.start()
         self._queue.put(job)
         return job
@@ -797,7 +797,7 @@ class Studio:
         folder = self.config.creations_dir
         folder.mkdir(parents=True, exist_ok=True)
         transparent = image.mode == "RGBA"
-        note = f"Pixora, AI {kind}"
+        note = f"Pixipi, AI {kind}"
         stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         base = f"{_safe_stem(stem)}-{operation.replace('_', '-')}-{stamp}"
         ext = ".png" if transparent else ".jpg"

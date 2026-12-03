@@ -1,19 +1,19 @@
 @echo off
-rem Starts Pixora as a desktop window (Tauri shell in development mode).
+rem Starts Pixipi as a desktop window (Tauri shell in development mode).
 rem The shell starts the local service itself, opens the window once the service
 rem answers, and stops the service when the window closes.
 setlocal
-title Pixora launcher
+title Pixipi launcher
 
-rem Where the code is: the folder in PIXORA_ROOT when that is set. Otherwise the
+rem Where the code is: the folder in PIXIPI_ROOT when that is set. Otherwise the
 rem first folder that holds the app and its service environment, looking next to
 rem this file, then in the main checkout (when this file is in a git worktree
 rem under .claude\worktrees), then in the sibling worktrees. If none is ready to
 rem run, the first folder with the app is used, so the checks below say what is
 rem missing.
 set "ROOT="
-if defined PIXORA_ROOT (
-  set "ROOT=%PIXORA_ROOT%\"
+if defined PIXIPI_ROOT (
+  set "ROOT=%PIXIPI_ROOT%\"
   goto :found
 )
 for %%M in (ready app) do (
@@ -23,8 +23,8 @@ for %%M in (ready app) do (
 )
 :found
 if not exist "%ROOT%app\src-tauri\tauri.conf.json" (
-  echo Could not find the Pixora app folder. Put this file next to the "app" and
-  echo "service" folders, or set PIXORA_ROOT to the folder that holds them.
+  echo Could not find the Pixipi app folder. Put this file next to the "app" and
+  echo "service" folders, or set PIXIPI_ROOT to the folder that holds them.
   pause
   exit /b 1
 )
@@ -53,9 +53,9 @@ if not exist "%ROOT%service\.venv\Scripts\python.exe" (
 )
 
 rem Use the library and models kept in the repository folder when they exist.
-rem Without these the service falls back to %LOCALAPPDATA%\Pixora.
-if exist "%ROOT%service\.data" set "PIXORA_DATA_DIR=%ROOT%service\.data"
-if exist "%ROOT%service\.models" set "PIXORA_MODELS_DIR=%ROOT%service\.models"
+rem Without these the service falls back to %LOCALAPPDATA%\Pixipi.
+if exist "%ROOT%service\.data" set "PIXIPI_DATA_DIR=%ROOT%service\.data"
+if exist "%ROOT%service\.models" set "PIXIPI_MODELS_DIR=%ROOT%service\.models"
 
 if not exist node_modules (
   echo Installing app dependencies...
@@ -67,12 +67,12 @@ if not exist node_modules (
   )
 )
 
-echo Starting Pixora. The first start compiles the shell and can take a few minutes.
-echo The window opens once the local service is ready. Close it to stop Pixora.
+echo Starting Pixipi. The first start compiles the shell and can take a few minutes.
+echo The window opens once the local service is ready. Close it to stop Pixipi.
 call npm run tauri dev
 if errorlevel 1 (
   echo.
-  echo Pixora stopped with an error. If the message above mentions port 5173,
+  echo Pixipi stopped with an error. If the message above mentions port 5173,
   echo another copy of the app or its dev server is already running.
   pause
 )
@@ -80,9 +80,12 @@ endlocal
 exit /b
 
 rem :pick ready|app FOLDER -- use FOLDER if it holds the app (and, for "ready",
-rem the service environment too).
+rem the service environment too). A checkout from before the app was renamed has no
+rem pixipi_service and is passed over: it would not see the PIXIPI_ settings above
+rem and would open an empty library.
 :pick
 if not exist "%~2app\src-tauri\tauri.conf.json" exit /b 1
+if not exist "%~2service\pixipi_service\__main__.py" exit /b 1
 if "%~1"=="ready" if not exist "%~2service\.venv\Scripts\python.exe" exit /b 1
 set "ROOT=%~2"
 exit /b 0
