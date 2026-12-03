@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 
 use tauri::{AppHandle, Manager, RunEvent, WebviewWindowBuilder};
 
-/// Must match the default in `service/pixora_service/__main__.py` and `src/api.ts`.
+/// Must match the default in `service/pixipi_service/__main__.py` and `src/api.ts`.
 const SERVICE_PORT: u16 = 8732;
 
 /// How long the window waits for a service this shell started before opening
@@ -24,20 +24,22 @@ fn service_is_up() -> bool {
 }
 
 fn service_command() -> Option<Command> {
-    if let Ok(exe) = std::env::var("PIXORA_SERVICE_EXE") {
+    if let Ok(exe) = std::env::var("PIXIPI_SERVICE_EXE") {
         return Some(Command::new(exe));
     }
 
     // Development: run the service from the repository's virtual environment.
     #[cfg(debug_assertions)]
     {
-        let python = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../service/.venv/Scripts/python.exe");
+        let service = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../service");
+        let python = service.join(".venv/Scripts/python.exe");
         if python.exists() {
             let mut cmd = Command::new(python);
-            cmd.args(["-m", "pixora_service"]);
+            // Started in the service folder, Python finds the code there first. The environment
+            // need not know the package: one made before the app was renamed does not.
+            cmd.args(["-m", "pixipi_service"]).current_dir(&service);
             // Model files downloaded for development live in the repository folder.
-            let models = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../service/.models");
+            let models = service.join(".models");
             if models.exists() {
                 cmd.arg("--models-dir").arg(models);
             }
@@ -49,7 +51,7 @@ fn service_command() -> Option<Command> {
     let exe = std::env::current_exe()
         .ok()?
         .parent()?
-        .join("pixora-service.exe");
+        .join("pixipi-service.exe");
     exe.exists().then(|| Command::new(exe))
 }
 
@@ -59,7 +61,7 @@ fn start_service() -> Option<Child> {
         return None;
     }
     let Some(mut cmd) = service_command() else {
-        eprintln!("pixora: no local service found to start");
+        eprintln!("pixipi: no local service found to start");
         return None;
     };
     cmd.args(["--port", &SERVICE_PORT.to_string()]);
@@ -72,7 +74,7 @@ fn start_service() -> Option<Child> {
     match cmd.spawn() {
         Ok(child) => Some(child),
         Err(err) => {
-            eprintln!("pixora: could not start the local service: {err}");
+            eprintln!("pixipi: could not start the local service: {err}");
             None
         }
     }
@@ -80,7 +82,7 @@ fn start_service() -> Option<Child> {
 
 /// Waits until the service this shell started answers, stops, or runs out of time.
 fn wait_for_service(app: &AppHandle) {
-    eprintln!("pixora: waiting for the local service to answer on port {SERVICE_PORT}");
+    eprintln!("pixipi: waiting for the local service to answer on port {SERVICE_PORT}");
     let deadline = Instant::now() + SERVICE_START_LIMIT;
     while !service_is_up() {
         let exited = app
@@ -91,12 +93,12 @@ fn wait_for_service(app: &AppHandle) {
             .as_mut()
             .and_then(|child| child.try_wait().ok().flatten());
         if let Some(status) = exited {
-            eprintln!("pixora: the local service stopped while starting ({status})");
+            eprintln!("pixipi: the local service stopped while starting ({status})");
             return;
         }
         if Instant::now() >= deadline {
             eprintln!(
-                "pixora: the local service did not answer within {} s, opening the window anyway",
+                "pixipi: the local service did not answer within {} s, opening the window anyway",
                 SERVICE_START_LIMIT.as_secs()
             );
             return;
@@ -109,7 +111,7 @@ fn wait_for_service(app: &AppHandle) {
 fn open_windows(app: &AppHandle) {
     for config in app.config().app.windows.iter().filter(|w| !w.create) {
         if let Err(err) = WebviewWindowBuilder::from_config(app, config).and_then(|w| w.build()) {
-            eprintln!("pixora: could not open the window: {err}");
+            eprintln!("pixipi: could not open the window: {err}");
             app.exit(1);
             return;
         }
@@ -140,7 +142,7 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("error while building the Pixora shell")
+        .expect("error while building the Pixipi shell")
         .run(|app, event| {
             if let RunEvent::Exit = event {
                 // Scan progress lives in the database, so stopping here is safe:

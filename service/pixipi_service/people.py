@@ -1,5 +1,5 @@
 """Person recognition: grouping unknown faces, matching known people, and the
-short question flow that teaches Pixora a new person.
+short question flow that teaches Pixipi a new person.
 
 Rules from the plan:
   - A new person is learned from one name and at most three follow-up questions.

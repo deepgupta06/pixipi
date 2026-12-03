@@ -16,6 +16,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from pixipi_service.config import library_file
+
 from .engines import Face, InsightFaceEngine, OpenCVZooEngine, working_image
 
 
@@ -59,7 +61,7 @@ def main() -> None:
     for key in engines:
         (out / "faces" / key).mkdir(parents=True, exist_ok=True)
 
-    db = sqlite3.connect(args.data_dir / "pixora.db")
+    db = sqlite3.connect(library_file(args.data_dir))
     photos = db.execute(
         "SELECT p.id, p.content_hash, f.path FROM photos p JOIN photo_files f ON f.id = p.primary_file_id "
         "WHERE p.ready = 1 ORDER BY p.id"

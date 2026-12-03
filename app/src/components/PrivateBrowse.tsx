@@ -145,7 +145,7 @@ export function PrivateBrowse({ onExit }: { onExit: () => void }) {
   return (
     <div className="app private">
       <header className="topbar">
-        <h1>Pixora</h1>
+        <h1>Pixipi</h1>
         <span className="private-badge">Private · nothing is saved</span>
         {view && (
           <span className="private-folder muted" title={view.root}>
@@ -173,7 +173,7 @@ export function PrivateBrowse({ onExit }: { onExit: () => void }) {
         <main className="empty">
           <h2>Look through a folder privately</h2>
           <p className="muted">
-            Pixora shows the photos without adding the folder to your library. No thumbnails, faces, or
+            Pixipi shows the photos without adding the folder to your library. No thumbnails, faces, or
             details are saved, and everything is forgotten when you exit.
           </p>
           {form}

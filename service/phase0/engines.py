@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from pixora_service.faces import (  # noqa: F401
+from pixipi_service.faces import (  # noqa: F401
     Face,
     FaceEngine,
     OpenCVZooEngine as _OpenCVZooEngine,

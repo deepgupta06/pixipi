@@ -23,11 +23,11 @@ interface Props {
   revision: number
 }
 
-/** What came of putting a file where the user chose, outside Pixora. */
+/** What came of putting a file where the user chose, outside Pixipi. */
 type Saved = 'written' | 'handed-over' | 'cancelled'
 type Put = (blob: Blob, options: SaveOptions) => Promise<Saved>
 
-/** Let the user put an unsaved picture wherever they like, outside Pixora. */
+/** Let the user put an unsaved picture wherever they like, outside Pixipi. */
 async function saveAs(url: string, put: Put) {
   const blob = await fetch(url, { cache: 'no-store' }).then((r) => {
     if (!r.ok) throw new Error('That picture is no longer held')
@@ -40,7 +40,7 @@ async function saveAs(url: string, put: Put) {
 /** How a file of locked pictures is offered for saving. */
 const lockedFile = (name: string): SaveOptions => ({
   name,
-  description: 'Pixora locked pictures',
+  description: 'Pixipi locked pictures',
   mime: 'application/octet-stream',
   ext: '.pxlock',
 })
@@ -195,7 +195,7 @@ export function Create({ onOpen, onChange, reuse, revision }: Props) {
     )
   }
 
-  // Save one held picture where the user likes. Once the file is written, Pixora has no
+  // Save one held picture where the user likes. Once the file is written, Pixipi has no
   // reason to go on holding it.
   const saveHeld = (r: Held) =>
     afterHeld(
@@ -327,7 +327,7 @@ export function Create({ onOpen, onChange, reuse, revision }: Props) {
             </div>
             {person && (
               <p className="muted">
-                Pixora studies a few of the clearest photos of {person.name} on this computer. Nothing is sent
+                Pixipi studies a few of the clearest photos of {person.name} on this computer. Nothing is sent
                 anywhere.
               </p>
             )}
@@ -345,7 +345,7 @@ export function Create({ onOpen, onChange, reuse, revision }: Props) {
                   ))}
                 </div>
                 <p className="muted">
-                  A face does not show the body, so Pixora draws one from the words. Choose a build if it should
+                  A face does not show the body, so Pixipi draws one from the words. Choose a build if it should
                   match {person.name}.
                 </p>
               </div>
@@ -452,7 +452,7 @@ export function Create({ onOpen, onChange, reuse, revision }: Props) {
           </label>
           <p className="muted">
             {incognito
-              ? 'Nothing is written to disk or to the library, and no record is kept of the description. The picture is held in memory until you save or discard it, and is gone when Pixora closes.'
+              ? 'Nothing is written to disk or to the library, and no record is kept of the description. The picture is held in memory until you save or discard it, and is gone when Pixipi closes.'
               : 'Make pictures without keeping any record, and save only the ones you choose.'}
           </p>
         </div>

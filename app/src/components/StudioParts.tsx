@@ -19,7 +19,7 @@ export function JobProgress({ job, onCancel }: { job: StudioJob; onCancel: () =>
   )
 }
 
-/** "Edited" or "Generated", for pictures Pixora made. */
+/** "Edited" or "Generated", for pictures Pixipi made. */
 export function OriginBadge({ origin }: { origin: PhotoSummary['origin'] }) {
   if (!origin) return null
   return <span className={`badge badge-${origin}`}>{origin === 'edited' ? 'Edited' : 'Generated'}</span>

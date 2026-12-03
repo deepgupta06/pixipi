@@ -95,7 +95,7 @@ export function FoldersDialog({ open, onClose, onChange }: DialogProps) {
         </button>
       </header>
       <p className="muted">
-        Pixora reads these folders and never changes or deletes anything in them.
+        Pixipi reads these folders and never changes or deletes anything in them.
       </p>
       <ul className="folder-list">
         {folders.map((f) => (

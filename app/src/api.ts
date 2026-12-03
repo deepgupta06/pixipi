@@ -1,5 +1,5 @@
-// Typed client for the local Pixora service. These types mirror the pydantic
-// models in service/pixora_service/api.py.
+// Typed client for the local Pixipi service. These types mirror the pydantic
+// models in service/pixipi_service/api.py.
 
 export interface Folder {
   id: number
@@ -141,7 +141,7 @@ export interface PhotoSummary {
   taken_at: string
   width: number
   height: number
-  /** Set for pictures Pixora made; absent or null for the user's own photos. */
+  /** Set for pictures Pixipi made; absent or null for the user's own photos. */
   origin?: 'edited' | 'generated' | null
 }
 
@@ -383,7 +383,7 @@ export const api = {
   photos: (month: string, f: Filters) =>
     request<PhotoSummary[]>(`/api/photos?month=${month}&${filterQuery(f)}`),
   photo: (id: number) => request<PhotoDetail>(`/api/photos/${id}`),
-  /** Only pictures Pixora made can be deleted. */
+  /** Only pictures Pixipi made can be deleted. */
   deleteCreation: (id: number) => request<{ deleted: number }>(`/api/photos/${id}`, 'DELETE'),
   people: () => request<PeopleOverview>('/api/people'),
   question: () => request<Question>('/api/people/question'),
@@ -414,7 +414,7 @@ export const api = {
   /** An incognito picture. The service tells the browser not to keep a copy. */
   heldUrl: (jobId: number, index: number, size?: number) =>
     `${BASE}/api/studio/jobs/${jobId}/held/${index}${size ? `?size=${size}` : ''}`,
-  /** Incognito pictures, encrypted together under one new key. The key comes back once and Pixora keeps no copy of it. */
+  /** Incognito pictures, encrypted together under one new key. The key comes back once and Pixipi keeps no copy of it. */
   lockPictures: (pictures: { job_id: number; index: number }[]) =>
     request<{ key: string; name: string; count: number; data: string }>('/api/studio/locked/lock', 'POST', { pictures }),
   /**

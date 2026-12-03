@@ -16,11 +16,11 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from pixora_service import compose, identity, model_store
-from pixora_service.api import create_app
-from pixora_service.config import Config
-from pixora_service.identity import Candidate, find_mentions, pick_references
-from pixora_service.studio import Cancelled
+from pixipi_service import compose, identity, model_store
+from pixipi_service.api import create_app
+from pixipi_service.config import Config
+from pixipi_service.identity import Candidate, find_mentions, pick_references
+from pixipi_service.studio import Cancelled
 
 from test_people import FakeEngine as FakeFaces
 from test_people import ENGINE_THRESHOLDS, make_photo
@@ -385,7 +385,7 @@ def test_generate_records_settings_for_reuse(client):
 
 
 def test_deleting_a_created_picture_removes_every_trace_of_it(client, one_photo, monkeypatch):
-    monkeypatch.setattr("pixora_service.trash._recycle", lambda path: False)  # keep the test out of the Recycle Bin
+    monkeypatch.setattr("pixipi_service.trash._recycle", lambda path: False)  # keep the test out of the Recycle Bin
     first = run(client, operation="generate", prompt="a red bicycle")["results"][0]
     edit = run(client, operation="enhance", photo_id=first["id"])["results"][0]
     detail = client.get(f"/api/photos/{first['id']}").json()
@@ -418,7 +418,7 @@ def library_state(client):
     tables = ("photos", "photo_files", "creations", "faces", "jobs", "photo_tags", "photo_embeddings")
     rows = {t: conn.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in tables}
     files = sorted(str(f.relative_to(client.config.data_dir.parent)) for f in client.config.data_dir.parent.rglob("*")
-                   if f.is_file() and not f.name.startswith("pixora.db"))
+                   if f.is_file() and not f.name.startswith("pixipi.db"))
     return rows, files
 
 
@@ -645,7 +645,7 @@ def test_unknown_photo(client):
 
 
 def test_progress_raises_once_cancelled():
-    from pixora_service.studio import Job, Progress
+    from pixipi_service.studio import Job, Progress
 
     job = Job(1, "enhance", {})
     progress = Progress(job).part(0.5, 1.0)

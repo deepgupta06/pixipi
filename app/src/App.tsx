@@ -63,7 +63,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>Pixora</h1>
+        <h1>Pixipi</h1>
         <nav className="tabs" aria-label="Views">
           {(['photos', 'map', 'galaxy', 'people', 'create'] as const).map((v) => (
             <button key={v} aria-current={view === v ? 'page' : undefined} onClick={() => setView(v)}>
@@ -72,7 +72,7 @@ export default function App() {
           ))}
         </nav>
         <SyncStatus status={status} offline={offline} onChange={refresh} />
-        <button onClick={() => setPrivateMode(true)} title="Look through a folder without Pixora saving anything">
+        <button onClick={() => setPrivateMode(true)} title="Look through a folder without Pixipi saving anything">
           Private
         </button>
         <button onClick={() => setFoldersOpen(true)}>Folders</button>
@@ -108,14 +108,14 @@ export default function App() {
         <main className="empty">
           <h2>Local service is not running</h2>
           <p className="muted">
-            Start it from the <code>service</code> folder with <code>python -m pixora_service</code>.
+            Start it from the <code>service</code> folder with <code>python -m pixipi_service</code>.
           </p>
         </main>
       ) : empty && status.library.files === 0 && !working ? (
         <main className="empty">
           <h2>Add a folder to get started</h2>
           <p className="muted">
-            Pixora scans it in the background and shows photos as they are ready. Your photos stay on this
+            Pixipi scans it in the background and shows photos as they are ready. Your photos stay on this
             computer and are never changed.
           </p>
           <AddFolderForm onAdded={refresh} />

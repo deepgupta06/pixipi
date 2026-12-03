@@ -13,7 +13,7 @@ interface Props {
   onOpen: (photo: PhotoSummary) => void
   /** The library gained pictures. */
   onChange: () => void
-  /** This picture, one Pixora made, was deleted. */
+  /** This picture, one Pixipi made, was deleted. */
   onDeleted: () => void
   /** Start a new picture from the settings of a generated one. */
   onReuse: (creation: Creation) => void
@@ -197,7 +197,7 @@ export function Viewer({ photo, onClose, onPrev, onNext, onOpen, onChange, onDel
         <dl>
           {origin && (
             <>
-              <dt>Made by Pixora</dt>
+              <dt>Made by Pixipi</dt>
               <dd>
                 <OriginBadge origin={origin} />{' '}
                 {creation && (

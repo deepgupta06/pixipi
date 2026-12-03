@@ -1,6 +1,6 @@
-# Pixora Product and Technical Plan
+# Pixipi Product and Technical Plan
 
-Pixora is a lightweight, private, open-source desktop photo gallery. It scans local folders, recognises people and scenes on the user's own computer, and offers three ways to browse: Smart Grid, Interactive Map, and People Galaxy.
+Pixipi is a lightweight, private, open-source desktop photo gallery. It scans local folders, recognises people and scenes on the user's own computer, and offers three ways to browse: Smart Grid, Interactive Map, and People Galaxy.
 
 ## Goals
 
@@ -32,7 +32,7 @@ originals are never modified.
   be compared with its source and made again.
 - A prompt can name a person. Names are matched against People; one clear match
   is used, several matches are put to the user, and an unknown name is reported.
-  The person's clearest confirmed faces are the references. Pictures Pixora
+  The person's clearest confirmed faces are the references. Pictures Pixipi
   made are never used as references.
 - A picture of a known person is made to hold together. The scene is composed
   from words, so its neck, hands and hair would belong to an invented stranger
@@ -46,7 +46,7 @@ originals are never modified.
   in one photo and dark in the next with the flash and white balance, and a
   wrong word would make the picture someone else. Pictures of a real person
   are asked to leave out nudity and cleavage.
-- A picture Pixora made can be deleted from the viewer, after a confirmation.
+- A picture Pixipi made can be deleted from the viewer, after a confirmation.
   Its file goes to the Recycle Bin, and its previews, face crops and every
   library record of it are removed. Edits made from it are kept without a
   source. The user's own photos can never be deleted this way: the service
@@ -69,14 +69,14 @@ originals are never modified.
   image libraries print the part of a long description they cut off, and set
   their own log levels after the job has started.
 - Locked pictures: incognito pictures can be saved locked, one or several together,
-  as one `.pxlock` file with a random name that only Pixora can open, and only
+  as one `.pxlock` file with a random name that only Pixipi can open, and only
   with a key. The user ticks the pictures to lock (or locks one) and the
   service makes a random 256-bit key for the file, encrypts the pictures (each
   as PNG) with AES-256-GCM, and returns the file bytes and the key once. Only
   the pictures are kept: no description, no seed, no other settings. The user
   is shown the key as 13 groups of four base32 characters, with a Copy button
   and a warning that a lost key means lost pictures, and must say they have
-  saved it. Pixora keeps the key nowhere: not on disk, not in the database,
+  saved it. Pixipi keeps the key nowhere: not on disk, not in the database,
   not in the log. The file is magic `PXLOCK`, a version byte (2), a fresh
   96-bit nonce, then ciphertext and tag; the header is the associated data, so
   a changed byte anywhere, or a wrong key, gives one answer: "Wrong key or
@@ -126,7 +126,7 @@ originals are never modified.
   programs reading it. It does not protect against someone who has the key,
   against a screenshot, or against a program that can read this computer's
   memory while pictures are open. Not done: registering `.pxlock` with the
-  desktop shell so double-clicking opens Pixora; separate Windows windows;
+  desktop shell so double-clicking opens Pixipi; separate Windows windows;
   taking one picture out of a locked file.
 - The models sit behind `StudioEngine`, as face models sit behind `FaceEngine`.
 
@@ -187,7 +187,7 @@ Each stage is a resumable job that can be paused. Later scans process only new o
 | Resized or recompressed copy | Perceptual hash, confirmed by image-embedding similarity | Automatically shown once, using the highest-quality copy as primary |
 | Burst or similar shots | Similar but not confirmed as the same image | Kept as separate photos |
 
-Duplicates are hidden, not deleted. Pixora never removes a file during sync. An optional review screen can send user-selected copies to the Recycle Bin. AI runs once for each unique image, and thresholds are validated in Phase 0 against bursts and edited copies.
+Duplicates are hidden, not deleted. Pixipi never removes a file during sync. An optional review screen can send user-selected copies to the Recycle Bin. AI runs once for each unique image, and thresholds are validated in Phase 0 against bursts and edited copies.
 
 ## AI models
 

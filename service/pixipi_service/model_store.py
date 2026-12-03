@@ -206,7 +206,7 @@ def missing_for(models_dir: Path, feature: str, extra: tuple[str, ...] = ()) -> 
 def _fetch_url(url: str, dest: Path, cancelled: Callable[[], bool]) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_name(dest.name + ".part")
-    request = urllib.request.Request(url, headers={"User-Agent": "pixora"})
+    request = urllib.request.Request(url, headers={"User-Agent": "pixipi"})
     with urllib.request.urlopen(request, timeout=60) as response, open(tmp, "wb") as out:
         while chunk := response.read(1024 * 1024):
             if cancelled():

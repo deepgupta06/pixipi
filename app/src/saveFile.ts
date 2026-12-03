@@ -17,7 +17,7 @@ type SavePicker = (options: object) => Promise<{ createWritable: () => Promise<W
 export type SaveResult = 'written' | 'handed-over' | 'cancelled' | 'needs-click'
 
 /**
- * Let the user put a file wherever they like, outside Pixora.
+ * Let the user put a file wherever they like, outside Pixipi.
  *
  * The browser opens its save window only for a click it saw in the last few seconds, and
  * making a file can take longer than that. When it refuses for that reason this gives

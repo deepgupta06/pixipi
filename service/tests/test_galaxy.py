@@ -3,9 +3,9 @@
 import numpy as np
 from fastapi.testclient import TestClient
 
-from pixora_service.api import create_app
-from pixora_service.config import Config
-from pixora_service.galaxy import people_layout
+from pixipi_service.api import create_app
+from pixipi_service.config import Config
+from pixipi_service.galaxy import people_layout
 
 from test_people import FakeEngine, make_photo
 

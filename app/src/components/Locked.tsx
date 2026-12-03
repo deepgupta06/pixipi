@@ -3,7 +3,7 @@ import { api } from '../api'
 import { base64ToBlob, fileToBase64, saveBlob, type SaveOptions, type SaveResult } from '../saveFile'
 
 /**
- * The key to a locked file, shown once. Pixora keeps no copy of it anywhere, so a key that
+ * The key to a locked file, shown once. Pixipi keeps no copy of it anywhere, so a key that
  * is lost is a set of pictures that is lost.
  */
 export function KeyDialog({ value, count, onDone }: { value: string; count: number; onDone: () => void }) {
@@ -58,7 +58,7 @@ export function KeyDialog({ value, count, onDone }: { value: string; count: numb
         {copied === 'failed' && <span className="form-error">Could not copy. Select the key and copy it yourself.</span>}
       </div>
       <p className="lock-warning">
-        Pixora does not keep this key and cannot recover it. If you lose it, {count === 1 ? 'the picture is' : 'the pictures are'}{' '}
+        Pixipi does not keep this key and cannot recover it. If you lose it, {count === 1 ? 'the picture is' : 'the pictures are'}{' '}
         gone for good, for you and for everyone. Put it in a password manager or write it down before you go on.
       </p>
       <label className="check">

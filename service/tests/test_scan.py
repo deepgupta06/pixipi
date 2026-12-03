@@ -6,8 +6,8 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from pixora_service.api import create_app
-from pixora_service.config import Config
+from pixipi_service.api import create_app
+from pixipi_service.config import Config
 
 
 def make_image(path: Path, color, size=(640, 480), exif_date: str | None = None, orientation=None):
@@ -118,7 +118,7 @@ def test_rescan_is_incremental_and_tracks_changes(env, monkeypatch):
     assert client.app.state.scanner.wait_idle(30)
     assert len(all_photos(client)) == 2
 
-    from pixora_service import media
+    from pixipi_service import media
 
     hashed = []
     real = media.read_and_hash

@@ -312,8 +312,8 @@ export function IncognitoViewer({ incognito, held, error, message, onSave, onLoc
       )}
 
       <p className="muted">
-        Held in memory only. Save puts a picture in a folder you choose; it is not added to Pixora. Lock selected puts
-        the ticked pictures in one encrypted file under one key, shown once, that only Pixora can open; Add to locked
+        Held in memory only. Save puts a picture in a folder you choose; it is not added to Pixipi. Lock selected puts
+        the ticked pictures in one encrypted file under one key, shown once, that only Pixipi can open; Add to locked
         file puts them in one you already have, under its key. Pictures opened from a locked file are forgotten when you
         leave this screen.
       </p>

@@ -1,7 +1,7 @@
 # Vendored, with this note, one removed log message, and one fix (the arguments to
 # `check_inputs` are passed by name, because their order changed in diffusers), from
 # huggingface/diffusers v0.43.0, examples/community/pipeline_stable_diffusion_xl_instantid.py.
-# Pixora computes the face embedding itself, so the insightface package is not needed.
+# Pixipi computes the face embedding itself, so the insightface package is not needed.
 #
 # Copyright 2025 The InstantX Team. All rights reserved.
 #
@@ -588,7 +588,7 @@ class StableDiffusionXLInstantIDPipeline(StableDiffusionXLControlNetPipeline):
         r"""
         The call function to the pipeline for generation.
 
-        Pixora addition: with `init_image`, painting starts from that picture with `strength`
+        Pixipi addition: with `init_image`, painting starts from that picture with `strength`
         (0 to 1) of the schedule left to run, as in the image-to-image pipelines.
 
         Args:

@@ -130,7 +130,7 @@ class PhotoSummary(BaseModel):
     taken_at: str
     width: int
     height: int
-    origin: str | None = None  # 'edited' or 'generated' for pictures Pixora made
+    origin: str | None = None  # 'edited' or 'generated' for pictures Pixipi made
 
 
 class PhotoFile(BaseModel):
@@ -169,7 +169,7 @@ class PhotoEvent(BaseModel):
 
 
 class Creation(BaseModel):
-    """How a picture Pixora made came to be."""
+    """How a picture Pixipi made came to be."""
 
     photo: PhotoSummary
     kind: str  # edited | generated
@@ -554,7 +554,7 @@ def create_app(
         private.close()
         scanner.shutdown()
 
-    app = FastAPI(title="Pixora local service", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Pixipi local service", version=__version__, lifespan=lifespan)
     app.state.db = db
     app.state.scanner = scanner
     app.state.studio = studio
@@ -901,19 +901,19 @@ def create_app(
 
     @app.delete("/api/photos/{photo_id}")
     def delete_creation(photo_id: int) -> dict:
-        """Remove a picture Pixora made: its file, its previews and every record of it.
+        """Remove a picture Pixipi made: its file, its previews and every record of it.
 
         The user's own photos are never deleted, here or anywhere.
         """
-        folder = os.path.normcase(str(config.creations_dir)).rstrip("\\/") + os.sep
+        folders = tuple(os.path.normcase(str(d)).rstrip("\\/") + os.sep for d in config.all_creations_dirs)
         with db.write() as conn:
             photo = conn.execute("SELECT content_hash, origin FROM photos WHERE id=?", (photo_id,)).fetchone()
             if photo is None:
                 raise HTTPException(404, "Photo not found")
             if photo["origin"] is None:
-                raise HTTPException(403, "Pixora only deletes pictures it made, never your own photos")
+                raise HTTPException(403, "Pixipi only deletes pictures it made, never your own photos")
             paths = [r["path"] for r in conn.execute("SELECT path FROM photo_files WHERE photo_id=?", (photo_id,))]
-            if any(not os.path.normcase(os.path.abspath(p)).startswith(folder) for p in paths):
+            if any(not os.path.normcase(os.path.abspath(p)).startswith(folders) for p in paths):
                 raise HTTPException(409, "A copy of this picture is in one of your own folders, so it is kept")
             face_ids = [r[0] for r in conn.execute("SELECT id FROM faces WHERE photo_id=?", (photo_id,))]
             marks = ",".join("?" * len(face_ids))
@@ -1473,7 +1473,7 @@ def create_app(
 
     @app.get("/api/studio/history")
     def studio_history(kind: str | None = None, limit: int = 60) -> list[Creation]:
-        """Pictures Pixora made, newest first, with the settings used."""
+        """Pictures Pixipi made, newest first, with the settings used."""
         rows = db.conn().execute(
             "SELECT c.* FROM creations c JOIN photos p ON p.id = c.photo_id "
             "WHERE p.ready = 1 AND p.primary_file_id IS NOT NULL AND (? IS NULL OR c.kind = ?) "

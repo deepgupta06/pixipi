@@ -35,7 +35,7 @@ def make_one(args: tuple[str, int, int]) -> None:
     taken = datetime(2015, 1, 1) + timedelta(minutes=rng.randrange(10 * 365 * 24 * 60))
     exif = Image.Exif()
     exif.get_ifd(0x8769)[36867] = taken.strftime("%Y:%m:%d %H:%M:%S")
-    exif[271], exif[272] = "Pixora", "Synthetic 1"
+    exif[271], exif[272] = "Pixipi", "Synthetic 1"
     path = Path(dest) / f"{taken.year}" / f"IMG_{index:06d}.jpg"
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, quality=85, exif=exif)

@@ -154,10 +154,10 @@ CREATE INDEX photos_event ON photos(event_id);
 
 # Editing and generation. Results are new files; originals are never changed.
 SCHEMA_V4 = """
--- NULL: the user's own photo. 'edited' or 'generated': a picture Pixora made.
+-- NULL: the user's own photo. 'edited' or 'generated': a picture Pixipi made.
 ALTER TABLE photos ADD COLUMN origin TEXT;
 
--- How each picture Pixora made came to be, so it can be made again.
+-- How each picture Pixipi made came to be, so it can be made again.
 CREATE TABLE creations(
     id INTEGER PRIMARY KEY,
     photo_id INTEGER NOT NULL REFERENCES photos(id),

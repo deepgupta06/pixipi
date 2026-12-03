@@ -220,12 +220,12 @@ DEFAULT_ENGINE = "insightface"
 
 def load_engine(models_dir: Path, name: str | None = None) -> FaceEngine:
     """Load the configured engine. Raises ModelsMissing when its files are absent."""
-    name = name or os.environ.get("PIXORA_FACE_ENGINE", DEFAULT_ENGINE)
+    name = name or os.environ.get("PIXIPI_FACE_ENGINE", DEFAULT_ENGINE)
     if name == "opencv-zoo":
         return OpenCVZooEngine(models_dir)
     if name != "insightface":
         raise ValueError(f"Unknown face engine: {name}")
-    if os.environ.get("PIXORA_FACE_DEVICE") == "cpu":
+    if os.environ.get("PIXIPI_FACE_DEVICE") == "cpu":
         providers = ["CPUExecutionProvider"]
     else:
         providers = ["DmlExecutionProvider", "CPUExecutionProvider"]

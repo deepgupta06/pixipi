@@ -141,7 +141,7 @@ def load_engine(models_dir: Path) -> SceneEngine:
     """Load the scene engine. Raises ModelsMissing when its files are absent."""
     import os
 
-    if os.environ.get("PIXORA_SCENE_DEVICE") == "cpu":
+    if os.environ.get("PIXIPI_SCENE_DEVICE") == "cpu":
         providers = ["CPUExecutionProvider"]
     else:
         providers = ["DmlExecutionProvider", "CPUExecutionProvider"]
