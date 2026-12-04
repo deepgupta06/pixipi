@@ -54,6 +54,7 @@ export function SyncStatus({ status, offline, onChange }: Props) {
   }
 
   const { label, detail, progress } = describe(status)
+  const notes = [status.faces_note, status.scenes_note].filter(Boolean).join(' · ')
   const act = (call: () => Promise<unknown>) => () => {
     void call().then(onChange, onChange)
   }
@@ -62,13 +63,17 @@ export function SyncStatus({ status, offline, onChange }: Props) {
     <div className="sync" role="status">
       <span className={`dot dot-${status.state}`} />
       <span className="sync-label">{label}</span>
-      {detail && <span className="sync-detail">{detail}</span>}
+      {detail && (
+        <span className="sync-detail" title={detail}>
+          {detail}
+        </span>
+      )}
       {progress !== undefined && status.state !== 'idle' && (
         <progress className="sync-bar" value={progress} max={1} />
       )}
-      {status.state === 'idle' && (status.faces_note || status.scenes_note) && (
-        <span className="sync-errors">
-          {[status.faces_note, status.scenes_note].filter(Boolean).join(' · ')}
+      {status.state === 'idle' && notes && (
+        <span className="sync-errors" title={notes}>
+          {notes}
         </span>
       )}
       {status.errors > 0 && (

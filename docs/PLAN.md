@@ -55,7 +55,14 @@ originals are never modified.
 - Photo numbers can be reused after a delete, so the full-size image address
   includes the content hash; the browser never shows a deleted picture's
   saved copy in place of a new one.
-- Incognito, for new pictures: nothing is written to disk or to the database,
+- Incognito is a tab beside Create that makes new pictures from the same choices
+  and saves none of them. There is nothing to switch on: what Create makes is
+  always saved, and what Incognito makes never is. The two tabs share the code of
+  the form and nothing else. Each has its own words, settings and job, finds that
+  job again when it is opened while one is running, and forgets what was typed
+  when it is left. So no incognito words or pictures appear in Create or in its
+  list of earlier pictures, and Incognito has no such list.
+- What is made or typed in Incognito is not written to disk or to the database,
   and the description is kept out of the log. The results are held in the
   service's memory, shown with "do not store" so the browser keeps no copy, and
   each is saved or discarded by the user. Save opens the system's save
@@ -67,7 +74,9 @@ originals are never modified.
   named person works as usual, since their reference photos are only read.
   While an incognito job runs, warnings are turned off everywhere, because the
   image libraries print the part of a long description they cut off, and set
-  their own log levels after the job has started.
+  their own log levels after the job has started. The form's text boxes are marked
+  `autocomplete="off"`, because a browser otherwise writes the description to its
+  session file, to bring the tab back after a crash.
 - Locked pictures: incognito pictures can be saved locked, one or several together,
   as one `.pxlock` file with a random name that only Pixipi can open, and only
   with a key. The user ticks the pictures to lock (or locks one) and the
@@ -84,7 +93,10 @@ originals are never modified.
   settings) still open; their settings are not read. A locked save never goes
   through `Studio.save` or `keep`: no library row, thumbnail, scan, temporary
   file or log line. The held pictures are discarded once the file is written,
-  not before, so cancelling the save window loses nothing.
+  not before, so cancelling the save window loses nothing. The box with the key,
+  and the one that asks for a click before saving (below), belong to the app and
+  not to the tab: they are shown even if the user has gone to another tab while
+  the file was being made.
 - Adding to a locked file: "Add to locked file" in the view puts the ticked
   pictures into a `.pxlock` file the user already has, so pictures made on
   different days share one key. The user chooses the file and types its key; the
@@ -102,8 +114,8 @@ originals are never modified.
   window only for a click it saw a few seconds ago and making a file can take
   longer, so when it refuses for that reason a "Your file is ready" box asks for
   a click (for locking too); if it refuses even then, a plain download is made.
-- The incognito picture view: in incognito mode the Create screen shows, above
-  the form, the incognito pictures one large with Previous and Next (also the
+- The incognito picture view: the Incognito tab shows, above the form, the
+  pictures that are held in memory, one large with Previous and Next (also the
   arrow keys), their thumbnails below, and for the one shown: Save and Discard.
   Locking is always of the ticked pictures: the ticks are on the thumbnails and
   in a "Select" box beside the picture shown, "Select all" is at the top, and
@@ -112,15 +124,14 @@ originals are never modified.
   picture, so a lock is not made one key per picture by accident. The picture
   is kept small enough that the thumbnails and these buttons are on the first
   screen at the app's window size. The view can be maximized to fill the window.
-  The list of earlier pictures is not shown in incognito mode. Pictures held by
-  the service are shown from it with "do not store"; thumbnails are small
-  versions made on request. The view also appears while pictures are held, even
-  if the incognito box is unticked, so none sits in memory out of sight.
+  Pictures held by the service are shown from it with "do not store"; thumbnails
+  are small versions made on request. Whatever is held is shown again each time
+  the tab is opened, so none sits in memory out of sight.
 - Opening a locked file: "Open locked pictures" in that view takes a `.pxlock`
   file and its key; the service decrypts in memory and sends the pictures, with
   a small JPEG of each, as `no-store, no-cache`. They join the view, marked with
   a lock, as blob addresses in the page's memory only: nothing is written, and
-  they are forgotten when the screen is left, or with "Close locked pictures".
+  they are forgotten when the tab is left, or with "Close locked pictures".
   Their pictures cannot be dragged out or saved from a menu; "Export as normal
   image" is a separate, deliberate step. This protects the file against other
   programs reading it. It does not protect against someone who has the key,

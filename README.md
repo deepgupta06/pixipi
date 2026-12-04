@@ -26,8 +26,12 @@ People, and the picture then resembles them; a name that fits several people is
 asked about, never guessed. Every result is a new file in
 `Pictures\Pixipi Creations` (override with `--creations-dir` or
 `PIXIPI_CREATIONS_DIR`), added to the library and marked Edited or Generated,
-with the settings that made it. Originals are never changed, and nothing but
-the model downloads touches the network.
+with the settings that made it. The exception is the **Incognito** tab beside
+Create, which makes new pictures from the same choices and saves none of them:
+they are held in memory only, until each is saved to a folder you choose, locked
+in an encrypted file, or discarded, and no record is kept of the description.
+Originals are never changed, and nothing but the model downloads touches the
+network.
 
 This needs an NVIDIA graphics card (tested on 16 GB) and the optional packages:
 

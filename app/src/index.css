@@ -124,14 +124,20 @@ code {
   font-weight: 600;
   white-space: nowrap;
 }
+/* These are cut short when there is no room, so that nothing runs under the buttons. */
+.sync-detail,
+.sync-errors {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .sync-detail {
   color: var(--muted);
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .sync-errors {
   color: var(--warn);
-  white-space: nowrap;
 }
 .sync-bar {
   width: 140px;
@@ -168,6 +174,22 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .dot {
     animation: none;
+  }
+}
+
+/* One row is too short for all of it here, so the tabs get a row of their own. */
+@media (max-width: 1200px) {
+  .topbar:has(.tabs) {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .tabs {
+    order: 1;
+    width: 100%;
+  }
+  .sync {
+    flex: 1 1 0;
+    justify-content: flex-end;
   }
 }
 
@@ -401,8 +423,7 @@ select {
 }
 
 @media (max-width: 760px) {
-  .sync-bar,
-  .sync-detail {
+  .sync-bar {
     display: none;
   }
   .viewer {
@@ -880,22 +901,6 @@ button[aria-selected='true'] {
   width: 120px;
   height: 120px;
 }
-.incognito {
-  margin: 12px 0;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.incognito-on {
-  border-color: var(--accent);
-}
-.incognito .check {
-  margin: 0;
-  font-weight: 600;
-}
-.incognito p {
-  margin: 4px 0 0;
-}
 .lock-dialog {
   width: min(560px, calc(100vw - 32px));
 }
@@ -976,7 +981,8 @@ button[aria-selected='true'] {
 .inc-stage > img {
   display: block;
   width: 100%;
-  max-height: min(50vh, 480px);
+  /* What is above and below it, down to the thumbnails, takes 450px. */
+  max-height: clamp(200px, 100vh - 450px, 480px);
   object-fit: contain;
   -webkit-user-drag: none;
 }
@@ -990,7 +996,7 @@ button[aria-selected='true'] {
   max-height: 100%;
 }
 .inc-stage > p {
-  padding: 24px;
+  padding: 24px 56px;
   text-align: center;
 }
 .inc-prev,

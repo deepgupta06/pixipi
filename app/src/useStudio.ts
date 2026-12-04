@@ -79,3 +79,33 @@ export function useJob(onDone?: (job: StudioJob) => void) {
 
   return { job, active, error, start, cancel, reset, adopt }
 }
+
+/**
+ * The job of a screen that makes new pictures. One that was already under way when the screen was
+ * opened is followed again, if it is of this screen's kind: incognito, or saved to the library.
+ */
+export function useMaking(incognito: boolean, onDone?: (job: StudioJob) => void) {
+  const making = useJob(onDone)
+  const { job, adopt } = making
+  const none = job === null
+
+  useEffect(() => {
+    if (!none) return
+    let current = true
+    api.jobs().then(
+      (jobs) => {
+        const underWay = jobs.find(
+          (j) =>
+            j.operation === 'generate' && j.incognito === incognito && (j.state === 'queued' || j.state === 'running'),
+        )
+        if (current && underWay) adopt(underWay)
+      },
+      () => {},
+    )
+    return () => {
+      current = false
+    }
+  }, [none, incognito, adopt])
+
+  return making
+}
