@@ -5,12 +5,25 @@ import { FilterBar } from './components/FilterBar'
 import { AddFolderForm, FoldersDialog } from './components/Folders'
 import { Galaxy } from './components/Galaxy'
 import { Grid } from './components/Grid'
+import { Incognito } from './components/Incognito'
+import { HeldDialogs } from './components/Locked'
 import { Map } from './components/Map'
 import { PeopleView } from './components/People'
 import { PrivateBrowse } from './components/PrivateBrowse'
 import { SyncStatus } from './components/SyncStatus'
 import { Viewer } from './components/Viewer'
+import { useHeld } from './useHeld'
 import { useLibrary } from './useLibrary'
+
+const TABS = {
+  photos: 'Photos',
+  map: 'Map',
+  galaxy: 'Galaxy',
+  people: 'People',
+  create: 'Create',
+  incognito: 'Incognito',
+}
+type View = keyof typeof TABS
 
 export default function App() {
   // One filter state for every view (the map and galaxy will read it too).
@@ -18,12 +31,13 @@ export default function App() {
   const { status, timeline, months, offline, loadMonth, poll } = useLibrary(filters)
   const [foldersOpen, setFoldersOpen] = useState(false)
   const [openId, setOpenId] = useState<number | null>(null)
-  const [view, setView] = useState<'photos' | 'map' | 'galaxy' | 'people' | 'create'>('photos')
+  const [view, setView] = useState<View>('photos')
   // A generated picture whose settings the Create view should start from.
   const [reuse, setReuse] = useState<Creation | null>(null)
   // Counts created pictures the user deleted, so lists of them are read again.
   const [deletions, setDeletions] = useState(0)
   const [privateMode, setPrivateMode] = useState(false)
+  const held = useHeld(view === 'incognito' && !privateMode)
 
   // Viewer order follows the grid: newest month first, across the loaded months.
   const ordered = useMemo(
@@ -58,16 +72,22 @@ export default function App() {
   const hasPhotos = (status?.library.photos ?? 0) > 0
   const working = status?.state === 'discovering' || status?.state === 'processing'
 
-  if (privateMode) return <PrivateBrowse onExit={() => setPrivateMode(false)} />
+  if (privateMode)
+    return (
+      <>
+        <PrivateBrowse onExit={() => setPrivateMode(false)} />
+        <HeldDialogs held={held} />
+      </>
+    )
 
   return (
     <div className="app">
       <header className="topbar">
         <h1>Pixipi</h1>
         <nav className="tabs" aria-label="Views">
-          {(['photos', 'map', 'galaxy', 'people', 'create'] as const).map((v) => (
+          {(Object.keys(TABS) as View[]).map((v) => (
             <button key={v} aria-current={view === v ? 'page' : undefined} onClick={() => setView(v)}>
-              {{ photos: 'Photos', map: 'Map', galaxy: 'Galaxy', people: 'People', create: 'Create' }[v]}
+              {TABS[v]}
             </button>
           ))}
         </nav>
@@ -89,6 +109,8 @@ export default function App() {
         />
       ) : view === 'create' ? (
         <Create onOpen={onOpen} onChange={refresh} reuse={reuse} revision={deletions} />
+      ) : view === 'incognito' ? (
+        <Incognito held={held} />
       ) : view === 'map' ? (
         <Map filters={filters} onShowPhoto={onOpen} />
       ) : view === 'galaxy' ? (
@@ -141,6 +163,7 @@ export default function App() {
       )}
 
       <FoldersDialog open={foldersOpen} onClose={() => setFoldersOpen(false)} onChange={refresh} />
+      <HeldDialogs held={held} />
       {openPhoto && (
         <Viewer
           photo={openPhoto}

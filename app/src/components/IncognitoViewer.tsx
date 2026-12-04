@@ -1,13 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { saveBlob } from '../saveFile'
+import type { Held } from '../useHeld'
 import { AddDialog, UnlockDialog, type Opened } from './Locked'
-
-/** A picture the service holds in memory for the user, not saved anywhere. */
-export interface Held {
-  job_id: number
-  index: number
-}
 
 const heldKey = (r: Held) => `${r.job_id}:${r.index}`
 const THUMB = 256
@@ -28,7 +23,6 @@ function forget(item: Item) {
 }
 
 interface Props {
-  incognito: boolean
   held: Held[]
   error: string | null
   /** What last came of putting pictures in a locked file. */
@@ -41,11 +35,11 @@ interface Props {
 }
 
 /**
- * The pictures made in incognito mode, one large with Previous and Next, and all of them as
- * thumbnails below. Pictures opened from a locked file join them, in memory only, and are
- * forgotten when this screen is left.
+ * The incognito pictures, one large with Previous and Next, and all of them as thumbnails below.
+ * Pictures opened from a locked file join them, in memory only, and are forgotten when this
+ * screen is left.
  */
-export function IncognitoViewer({ incognito, held, error, message, onSave, onLock, onAdd, onDiscard }: Props) {
+export function IncognitoViewer({ held, error, message, onSave, onLock, onAdd, onDiscard }: Props) {
   const [opened, setOpened] = useState<Item[]>([])
   const [file, setFile] = useState<File | null>(null)
   // The locked file that the ticked pictures are to be added to.
@@ -144,9 +138,6 @@ export function IncognitoViewer({ incognito, held, error, message, onSave, onLoc
       ...pictures.map((p) => ({ id: `o${nextId.current++}`, url: p.url, thumb: p.thumb, blob: p.blob })),
     ])
 
-  // Nothing to show, and not in incognito mode: the viewer is not here.
-  if (!incognito && n === 0 && !file && !message) return null
-
   const frozen = { onContextMenu: (e: { preventDefault: () => void }) => e.preventDefault() }
 
   return (
@@ -228,7 +219,7 @@ export function IncognitoViewer({ incognito, held, error, message, onSave, onLoc
           <img src={item.url} alt="" draggable={false} />
         ) : (
           <p className="muted">
-            Pictures you make in incognito mode appear here, held in memory only. A locked file can be opened here too.
+            Pictures you make in this tab appear here, held in memory only. A locked file can be opened here too.
           </p>
         )}
         <button className="inc-prev" aria-label="Previous picture" disabled={n < 2} onClick={() => go(-1)}>

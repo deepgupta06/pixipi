@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import { base64ToBlob, fileToBase64, saveBlob, type SaveOptions, type SaveResult } from '../saveFile'
+import type { HeldPictures } from '../useHeld'
 
 /**
  * The key to a locked file, shown once. Pixipi keeps no copy of it anywhere, so a key that
@@ -329,5 +330,18 @@ export function SaveReadyDialog({
         </button>
       </div>
     </dialog>
+  )
+}
+
+/**
+ * The windows that finish a save of incognito pictures. The app shows them over whatever tab is
+ * open, so a key is not missed by going to another tab while its file is being made.
+ */
+export function HeldDialogs({ held: { ready, lockedKey, forgetKey } }: { held: HeldPictures }) {
+  return (
+    <>
+      {ready && <SaveReadyDialog blob={ready.blob} options={ready.options} onDone={ready.done} />}
+      {lockedKey && <KeyDialog value={lockedKey.key} count={lockedKey.count} onDone={forgetKey} />}
+    </>
   )
 }
